@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case Descriptions · INBYTE Café</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">INBYTE <span>Café</span> · SAD Project</a>
+<nav><a href="index.html" class="">Home</a><a href="01-requirements.html" class="">1 · Requirements</a><a href="02-use-case-diagram.html" class="">2 · Use cases</a><a href="03-use-case-descriptions.html" class="active">3 · Descriptions</a><a href="04-class-diagram.html" class="">4 · Classes</a><a href="05-activity-diagrams.html" class="">5 · Activity</a><a href="06-data-flow-diagrams.html" class="">6 · DFD</a><a href="07-sequence-diagrams.html" class="">7 · Sequence</a></nav>
+</div></header>
+<div class="hero"><div class="inner">
+<div class="kicker">Part 3 · Tutorial 2</div>
+<h1>Use Case Descriptions</h1>
+<p>The text behind each oval: all 34 use cases, step by step.</p>
+</div></div>
+<main>
+<section class="block"><h2><span class="num">i</span>How to read a description</h2><p class="lead">The seven fields of Tutorial 2 (slide 25). The diagram says which use cases exist; the description says what happens inside each one.</p><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td>1 · ID &amp; Name</td><td>Same name as the oval in the diagram.</td></tr><tr><td>2 · Actor</td><td>Who starts the use case.</td></tr><tr><td>3 · Description</td><td>One sentence that summarizes the goal.</td></tr><tr><td>4 · Preconditions</td><td>What must be true before it starts.</td></tr><tr><td>5 · Main flow</td><td>Numbered steps when everything goes well; actor and system take turns.</td></tr><tr><td>6 · Alternative flows</td><td>What happens when a step goes differently: <b>3a</b> = first alternative of step 3.</td></tr><tr><td>7 · Postconditions</td><td>What is true after it ends successfully.</td></tr></tbody></table><div class="callout">An «include» step is part of the main flow (it always happens). An «extend» use case appears as an alternative flow (it happens only under a condition), exactly like Check Prerequisites and Join Waiting List in UC-01 of the tutorial.</div></section><section class="block" id="group-A"><h2><span class="num">A</span>Access and shifts</h2><p class="lead">Logging in, activation, attendance, and the life of a cash-drawer shift. See <a href="02-use-case-diagram.html#diagram-A">diagram A</a>.</p><ul class="toc"><li><a href="#UC-01">UC-01 · Log In</a></li><li><a href="#UC-02">UC-02 · Activate System</a></li><li><a href="#UC-03">UC-03 · Clock In or Out</a></li><li><a href="#UC-04">UC-04 · Open Shift</a></li><li><a href="#UC-05">UC-05 · Record Drawer Movement</a></li><li><a href="#UC-06">UC-06 · Close Shift</a></li><li><a href="#UC-07">UC-07 · Count Shift Materials</a></li></ul>
+<div class="ucd" id="UC-01">
+<div class="head"><b>UC-01 · Log In</b><span class="traces">Traces to: REQ-F-03 · REQ-F-05 · REQ-NF-05</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-01 · Log In</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier (and Owner, by generalization)</td></tr>
+<tr><td class="f">Description</td><td>A staff member opens a session on the cashier computer with the username and PIN.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The system is activated.</li><li>The staff user exists and is active.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Staff member enters the username and the PIN.</li><li>System checks that the user exists and is active.</li><li>System checks the PIN against the stored hashed PIN.</li><li>System creates a session and opens the screens allowed for the user&#x27;s role.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> User not found or inactive: system shows “wrong username or PIN” (it does not say which one).</li><li><b>3a.</b> Wrong PIN: system shows the same message and creates no session.</li><li><b>3b.</b> Too many wrong PINs: system locks the login for a short time.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>A session exists for the user.</li><li>Only the screens allowed for the role are shown.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-02">
+<div class="head"><b>UC-02 · Activate System</b><span class="traces">Traces to: REQ-F-01 · REQ-F-02 · REQ-NF-10</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-02 · Activate System</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner activates the copy of the system on the café computer with an activation code.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The system is installed.</li><li>The owner account is created (first run).</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner opens the activation screen.</li><li>System shows the computer&#x27;s device code.</li><li>Owner enters the activation code received from INBYTE.</li><li>System checks the code&#x27;s signature, device and dates.</li><li>System saves the licence and opens the system.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>4a.</b> Signature not valid or code for another computer: system rejects the code.</li><li><b>4b.</b> Code already used or expired: system rejects the code and shows the reason.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The licence is saved with its plan and end date.</li><li>The code is marked as used.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-03">
+<div class="head"><b>UC-03 · Clock In or Out</b><span class="traces">Traces to: REQ-F-11</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-03 · Clock In or Out</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>A staff member records the start or the end of the working day.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The staff member has an employee profile.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Staff member opens the clock screen.</li><li>Staff member enters the username and PIN.</li><li>System checks the credentials.</li><li>System records a clock-in if the member is out, or a clock-out if the member is in.</li><li>System shows the recorded time.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Wrong username or PIN: system shows an error and records nothing.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>An attendance record has the clock-in or clock-out time.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-04">
+<div class="head"><b>UC-04 · Open Shift</b><span class="traces">Traces to: REQ-F-06</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-04 · Open Shift</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier starts a shift and records the opening cash in the drawer.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in.</li><li>No shift is open on this computer.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier selects “Open shift”.</li><li>System shows the cash kept in the drawer from the last shift.</li><li>Cashier enters the opening cash amount.</li><li>System checks that the amount is zero or more.</li><li>System opens the shift and shows the sales screen.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>1a.</b> A shift is already open on this computer: system shows it and does not open another.</li><li><b>4a.</b> Negative amount: system asks for a correct amount.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>An open shift exists with its opening cash and start time.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-05">
+<div class="head"><b>UC-05 · Record Drawer Movement</b><span class="traces">Traces to: REQ-F-07 · REQ-F-37</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-05 · Record Drawer Movement</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier records cash put into or taken out of the drawer during the shift.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in.</li><li>A shift is open.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier selects the movement type: pay-in, pay-out (expense), cash drop to the owner or payment to a supplier.</li><li>Cashier enters the amount and the reason (and the supplier for a supplier payment).</li><li>System checks that the amount is positive and that the drawer has enough cash for a pay-out.</li><li>System records the movement in the shift.</li><li>System shows the new expected cash in the drawer.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Not enough cash in the drawer: system rejects the movement.</li><li><b>3b.</b> Supplier payment: system also reduces the supplier&#x27;s balance.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The movement is saved in the shift and changes the expected cash.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-06">
+<div class="head"><b>UC-06 · Close Shift</b><span class="traces">Traces to: REQ-F-08 · REQ-F-10 · REQ-NF-03</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-06 · Close Shift<div class="rel">«include» Print Receipt · extended by Count Shift Materials</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier ends the shift, counts the cash and gets the shift report.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in.</li><li>A shift is open.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier selects “Close shift”.</li><li>System calculates the expected cash: opening cash + cash sales − cash refunds + pay-ins − pay-outs.</li><li>Cashier counts the cash and enters the counted amount and the cash to keep for the next shift.</li><li>System calculates the variance (counted − expected).</li><li>System closes the shift and saves its totals.</li><li>System prints the shift report («include» Print Receipt).</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Some raw materials are marked for counting at close: «extend» Count Shift Materials runs before step 3.</li><li><b>3a.</b> Counted cash is different from expected: system asks the cashier to confirm the variance.</li><li><b>6a.</b> Printer not available: the report waits in the print queue.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The shift is closed with its expected cash, counted cash and variance.</li><li>No new sale can use this shift.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-07">
+<div class="head"><b>UC-07 · Count Shift Materials</b><span class="traces">Traces to: REQ-F-09 · REQ-F-40</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-07 · Count Shift Materials<div class="rel">«extend» Close Shift</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>While closing the shift, the cashier counts the raw materials that the owner marked for counting.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>Close Shift is running.</li><li>At least one raw material is marked “count at close”.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>System lists the marked raw materials with their expected quantity.</li><li>Cashier enters the counted quantity of each material.</li><li>System calculates the difference for each material.</li><li>System saves the counts and posts a stock movement for every difference.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Cashier skips a material: system keeps its expected quantity and records no movement.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The counts are saved with the shift.</li><li>The stock of each counted material equals the counted quantity.</li></ul></td></tr>
+</table></div></section><section class="block" id="group-B"><h2><span class="num">B</span>Sales and orders</h2><p class="lead">Selling at the counter, incoming online and QR orders, the bar, returns and customers. See <a href="02-use-case-diagram.html#diagram-B">diagram B</a>.</p><ul class="toc"><li><a href="#UC-08">UC-08 · Sell Counter Order</a></li><li><a href="#UC-09">UC-09 · Deduct Stock</a></li><li><a href="#UC-10">UC-10 · Print Receipt</a></li><li><a href="#UC-11">UC-11 · Apply Promotion</a></li><li><a href="#UC-12">UC-12 · Hold Order</a></li><li><a href="#UC-13">UC-13 · Handle Incoming Order</a></li><li><a href="#UC-14">UC-14 · Verify Transfer Payment</a></li><li><a href="#UC-15">UC-15 · Update Preparation Status</a></li><li><a href="#UC-16">UC-16 · Return Order Items</a></li><li><a href="#UC-17">UC-17 · Register Customer</a></li><li><a href="#UC-18">UC-18 · Top Up Customer Balance</a></li></ul>
+<div class="ucd" id="UC-08">
+<div class="head"><b>UC-08 · Sell Counter Order</b><span class="traces">Traces to: REQ-F-12 · REQ-F-13 · REQ-F-14 · REQ-F-16 · REQ-F-18 · REQ-F-19 · REQ-F-29 · REQ-NF-02 · REQ-NF-04</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-08 · Sell Counter Order<div class="rel">«include» Deduct Stock · «include» Print Receipt · extended by Apply Promotion · extended by Hold Order</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier sells an order at the counter, takes the payment and gives the receipt.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in.</li><li>A shift is open.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier selects products, with their size and modifiers, and the quantity.</li><li>Cashier selects the order type (takeaway, dine-in table, pickup or delivery).</li><li>System calculates the prices, discounts and the total.</li><li>Cashier enters the payment: one or more methods and amounts.</li><li>System checks that the payment covers the total and calculates the change.</li><li>System checks the stock and deducts it («include» Deduct Stock).</li><li>System saves the order and its payments in the shift.</li><li>System prints the receipt and the barista ticket («include» Print Receipt).</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>1a.</b> The customer has a coupon or a reward: «extend» Apply Promotion, then the flow goes back to step 3.</li><li><b>1b.</b> The customer will come back to finish: «extend» Hold Order; the use case ends.</li><li><b>2a.</b> Dine-in: cashier selects the table; the table becomes active.</li><li><b>4a.</b> Customer pays from the prepaid balance: system checks that the balance is enough.</li><li><b>5a.</b> Payment less than the total: system asks for the missing amount.</li><li><b>6a.</b> Not enough stock of a material: system shows the shortage and does not save the order.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The order is saved as paid in the shift.</li><li>The stock is reduced by the recipe quantities.</li><li>The customer gets loyalty stamps if the order is linked to a customer.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-09">
+<div class="head"><b>UC-09 · Deduct Stock</b><span class="traces">Traces to: REQ-F-18 · REQ-F-40 · REQ-NF-04</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-09 · Deduct Stock<div class="rel">included by Sell Counter Order · included by Handle Incoming Order</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>— (included use case; started by Sell Counter Order or Handle Incoming Order)</td></tr>
+<tr><td class="f">Description</td><td>The system takes the stock of an order out of the inventory, exactly once.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>An order with its items is ready to be saved or accepted.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>System finds, for each order item, the active recipe of the product and of each chosen modifier.</li><li>System adds up the quantity of every raw material needed by the whole order.</li><li>System checks that every raw material has enough stock.</li><li>System reduces the stock and saves one stock movement per material, linked to the order.</li><li>For a product without a recipe, system reduces the product&#x27;s own stock and saves a sale movement.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> A material is short: system cancels the whole transaction and returns the list of shortages.</li><li><b>4a.</b> Movements for this order already exist: system skips the deduction (no double deduction).</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>Stock is reduced once for the order.</li><li>Every change has a stock movement with the balance after it.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-10">
+<div class="head"><b>UC-10 · Print Receipt</b><span class="traces">Traces to: REQ-F-19 · REQ-F-10 · REQ-NF-12</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-10 · Print Receipt<div class="rel">included by Sell Counter Order · included by Close Shift · included by Return Order Items · included by Add Table</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>— (included use case); secondary actor: Thermal Printer</td></tr>
+<tr><td class="f">Description</td><td>The system prints a receipt, a barista ticket or a report on the thermal printer.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>A printer is configured.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>System builds the document (Arabic text, logo, QR code).</li><li>System adds a print job to the print queue.</li><li>System sends the job to the Thermal Printer.</li><li>Thermal Printer confirms; system marks the job as printed.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Printer offline or no answer in 4 seconds: system marks the job as failed and retries later; the sale is not blocked.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The print job is saved with its result.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-11">
+<div class="head"><b>UC-11 · Apply Promotion</b><span class="traces">Traces to: REQ-F-15 · REQ-F-29 · REQ-F-14</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-11 · Apply Promotion<div class="rel">«extend» Sell Counter Order</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier applies a promotion, coupon, combo or loyalty reward to the current order.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>An order is being built in Sell Counter Order.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier selects a promotion or enters a coupon code, or selects the customer&#x27;s reward.</li><li>System checks that the promotion is active today and its conditions are met.</li><li>System calculates the discount and adds any gift item.</li><li>System shows the new total.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Promotion expired or conditions not met: system shows the reason and applies nothing.</li><li><b>2b.</b> Customer has not collected enough stamps: system does not offer the reward.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The discount is part of the order and is saved with it.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-12">
+<div class="head"><b>UC-12 · Hold Order</b><span class="traces">Traces to: REQ-F-17</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-12 · Hold Order<div class="rel">«extend» Sell Counter Order</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier parks the current order to finish it later.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>An order is being built and is not paid.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier selects “Hold”.</li><li>Cashier enters a name or a note for the order (optional).</li><li>System saves the order in the held list and clears the screen.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Later, cashier opens the held list and selects the order: system loads it back for payment.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The order is saved as held; no stock is deducted and no payment is recorded.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-13">
+<div class="head"><b>UC-13 · Handle Incoming Order</b><span class="traces">Traces to: REQ-F-21 · REQ-F-22 · REQ-F-25 · REQ-F-14 · REQ-NF-07</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-13 · Handle Incoming Order<div class="rel">«include» Deduct Stock · extended by Verify Transfer Payment</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier; secondary actor: INBYTE Platform</td></tr>
+<tr><td class="f">Description</td><td>The cashier accepts or rejects an online or table QR order that arrived from the INBYTE platform.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in and a shift is open.</li><li>The order arrived from the INBYTE Platform and is pending in the inbox.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>INBYTE Platform sends a new order; system saves it as pending and alerts the cashier.</li><li>Cashier opens the order in the order inbox.</li><li>System recalculates the order total with the café&#x27;s prices.</li><li>Cashier accepts the order.</li><li>System deducts the stock («include» Deduct Stock).</li><li>System changes the order status to accepted and prints the barista ticket.</li><li>System sends the new status to the INBYTE Platform.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>4a.</b> Cashier rejects the order: cashier enters a reason; system saves the order as rejected and sends the status to the platform.</li><li><b>4b.</b> Payment by InstaPay, wallet or bank transfer: «extend» Verify Transfer Payment.</li><li><b>5a.</b> Stock not enough: system shows the shortage; the cashier rejects the order (4a).</li><li><b>7a.</b> No internet: the status waits in the sync queue and is sent when the network returns.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The order is accepted (or rejected with a reason).</li><li>The platform receives the status once.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-14">
+<div class="head"><b>UC-14 · Verify Transfer Payment</b><span class="traces">Traces to: REQ-F-23</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-14 · Verify Transfer Payment<div class="rel">«extend» Handle Incoming Order</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier confirms that an InstaPay, wallet or bank transfer was really received.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The order&#x27;s payment method is InstaPay, wallet or bank transfer.</li><li>The payment status is submitted or needs verification.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>System shows the payment amount and the reference sent by the customer.</li><li>Cashier checks the bank or wallet application.</li><li>Cashier confirms that the money was received.</li><li>System changes the payment status to verified, then paid.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Money not received: cashier marks the payment as failed; the order stays unpaid.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The payment is paid (or failed). Only staff can mark a payment as paid.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-15">
+<div class="head"><b>UC-15 · Update Preparation Status</b><span class="traces">Traces to: REQ-F-24 · REQ-F-27 · REQ-F-25</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-15 · Update Preparation Status</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier (barista)</td></tr>
+<tr><td class="f">Description</td><td>The barista moves an order on the bar screen from preparing to ready to served.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The order is accepted or paid and shows on the bar screen.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Barista selects an order on the bar screen.</li><li>Barista marks the order as ready.</li><li>System saves the ready time and shows the order number on the customer call screen.</li><li>Barista marks the order as served when the customer takes it.</li><li>System removes the order from the bar and call screens and updates the table status.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Online order: system also sends the status “ready” to the INBYTE Platform.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The order has its ready and served times.</li><li>The table returns to available when it has no active order.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-16">
+<div class="head"><b>UC-16 · Return Order Items</b><span class="traces">Traces to: REQ-F-20 · REQ-NF-04</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-16 · Return Order Items<div class="rel">«include» Print Receipt</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier returns some or all items of a paid order and refunds the customer.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in and a shift is open.</li><li>The order is paid.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier finds the order by its number.</li><li>System shows the items with the sold and already returned quantities.</li><li>Cashier selects the items and the quantities to return, the reason and the refund method.</li><li>System checks that each quantity is not more than the sold quantity minus the returned quantity.</li><li>System calculates the refund from the net line prices.</li><li>System saves the return, restores the stock and records the refund.</li><li>System prints the return receipt («include» Print Receipt).</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>4a.</b> Quantity more than allowed: system rejects the return.</li><li><b>6a.</b> Cash refund: system records a cash return in the drawer; it lowers the expected cash.</li><li><b>6b.</b> Refund to the customer&#x27;s balance: system adds the amount to the balance.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The return is saved and the order is partly or fully refunded.</li><li>The stock is restored.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-17">
+<div class="head"><b>UC-17 · Register Customer</b><span class="traces">Traces to: REQ-F-28 · REQ-F-31</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-17 · Register Customer</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier saves a new customer so that orders, stamps and balance are linked to the customer.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier enters the customer&#x27;s phone number.</li><li>System normalizes the phone number and checks that it is new.</li><li>Cashier enters the name and an optional note.</li><li>System saves the customer and links the current order to the customer.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Phone already saved: system shows the existing customer and links the order.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The customer exists and is linked to the order.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-18">
+<div class="head"><b>UC-18 · Top Up Customer Balance</b><span class="traces">Traces to: REQ-F-30</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-18 · Top Up Customer Balance</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Cashier</td></tr>
+<tr><td class="f">Description</td><td>The cashier adds prepaid money to a customer&#x27;s balance.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The cashier is logged in and a shift is open.</li><li>The customer is registered.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Cashier opens the customer and selects “Top up”.</li><li>Cashier enters the amount and the payment method.</li><li>System adds the bonus percentage if the amount reaches the minimum.</li><li>System saves a balance entry and, for cash, a pay-in in the drawer.</li><li>System shows the new balance.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Amount zero or negative: system asks for a correct amount.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The customer&#x27;s balance is increased by the amount and the bonus.</li></ul></td></tr>
+</table></div></section><section class="block" id="group-C"><h2><span class="num">C</span>Menu, inventory and purchasing</h2><p class="lead">Owner use cases for the menu, recipes, stock and suppliers. See <a href="02-use-case-diagram.html#diagram-C">diagram C</a>.</p><ul class="toc"><li><a href="#UC-19">UC-19 · Add Product</a></li><li><a href="#UC-20">UC-20 · Update Product</a></li><li><a href="#UC-21">UC-21 · Define Recipe</a></li><li><a href="#UC-22">UC-22 · Create Promotion</a></li><li><a href="#UC-23">UC-23 · Add Raw Material</a></li><li><a href="#UC-24">UC-24 · Record Purchase Invoice</a></li><li><a href="#UC-25">UC-25 · Pay Supplier</a></li><li><a href="#UC-26">UC-26 · Record Waste</a></li><li><a href="#UC-27">UC-27 · Perform Stocktake</a></li></ul>
+<div class="ucd" id="UC-19">
+<div class="head"><b>UC-19 · Add Product</b><span class="traces">Traces to: REQ-F-32</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-19 · Add Product</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner adds a new product to the menu.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>At least one category exists.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects “New product”.</li><li>Owner enters the name, the category, the price and the sizes.</li><li>Owner selects the modifier groups (milk, sugar, syrups …) that the product uses.</li><li>System checks that the name and barcode are unique and the price is not negative.</li><li>System saves the product and shows it on the sales screen.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>4a.</b> Name or barcode already used: system asks for another one.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The product is active on the menu.</li><li>The menu will be sent to the platform at the next sync.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-20">
+<div class="head"><b>UC-20 · Update Product</b><span class="traces">Traces to: REQ-F-32</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-20 · Update Product</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner changes a product&#x27;s price, details or availability.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>The product exists.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner searches for the product and opens it.</li><li>Owner changes the price, the sizes, the modifiers or the availability.</li><li>System checks the new data.</li><li>System saves the changes; new orders use the new price.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Owner deactivates the product: it is hidden from the sales screen but kept in old orders.</li><li><b>3a.</b> Invalid data: system shows the error.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The product has the new data; old orders keep their old prices.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-21">
+<div class="head"><b>UC-21 · Define Recipe</b><span class="traces">Traces to: REQ-F-33</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-21 · Define Recipe</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner sets the raw materials and quantities used to make a product, and sees its cost.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>The product and the raw materials exist.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner opens the product&#x27;s recipe.</li><li>Owner adds raw materials and the quantity of each one (for each size if needed).</li><li>System calculates the cost from the average cost of each material.</li><li>System shows the cost and the profit margin.</li><li>Owner saves; system saves the recipe as a new active version.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> A quantity is zero or negative: system rejects it.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The product has one active recipe; later sales deduct its materials.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-22">
+<div class="head"><b>UC-22 · Create Promotion</b><span class="traces">Traces to: REQ-F-34</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-22 · Create Promotion</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner creates an offer that the cashier can apply.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects the promotion type: percentage, amount, coupon, combo or gift.</li><li>Owner enters the value, the products it covers and the start and end dates.</li><li>System checks the data.</li><li>System saves the promotion as active for its period.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> End date before start date, or value not valid: system shows the error.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The promotion is available at the counter during its period.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-23">
+<div class="head"><b>UC-23 · Add Raw Material</b><span class="traces">Traces to: REQ-F-35 · REQ-F-41</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-23 · Add Raw Material</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner adds a raw material (coffee beans, milk, cups …) to the stock list.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner enters the name, the category and the unit (g, ml, piece).</li><li>Owner enters the low-stock limit and the opening quantity and cost.</li><li>System checks that the name is unique.</li><li>System saves the material and an opening stock movement.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Name already used: system asks for another name.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The material exists with its opening stock.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-24">
+<div class="head"><b>UC-24 · Record Purchase Invoice</b><span class="traces">Traces to: REQ-F-36 · REQ-F-40 · REQ-NF-04</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-24 · Record Purchase Invoice</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner records goods bought from a supplier.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>The supplier and the raw materials exist.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects the supplier and enters the invoice number and date.</li><li>Owner adds the materials, the quantities and the unit costs.</li><li>System calculates the invoice total.</li><li>Owner enters the amount paid now and how it is paid (drawer, safe, bank).</li><li>System increases the stock and updates the average cost of each material.</li><li>System adds the unpaid amount to the supplier&#x27;s balance.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> A quantity or cost not valid: system shows the error.</li><li><b>4a.</b> Paid from the drawer and the drawer does not have enough cash: system rejects the payment part.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The invoice is saved; stock, costs and the supplier&#x27;s balance are updated.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-25">
+<div class="head"><b>UC-25 · Pay Supplier</b><span class="traces">Traces to: REQ-F-37</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-25 · Pay Supplier</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner pays part or all of what the café owes a supplier.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>The supplier has a balance.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner opens the supplier&#x27;s statement.</li><li>Owner enters the amount and the source (drawer, safe or bank).</li><li>System checks that the amount is positive and not more than the balance.</li><li>System saves the payment and reduces the supplier&#x27;s balance.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Amount more than the balance: system asks the owner to confirm or change it.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The payment is saved and the supplier&#x27;s balance is lower.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-26">
+<div class="head"><b>UC-26 · Record Waste</b><span class="traces">Traces to: REQ-F-38 · REQ-F-40</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-26 · Record Waste</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner records spoiled or lost stock, or corrects a stock quantity.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects the raw material.</li><li>Owner enters the quantity and the reason (spoiled, broken, staff drink, correction).</li><li>System checks that the stock will not go below zero.</li><li>System reduces the stock and saves a waste movement with the reason.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Quantity more than the stock: system rejects the movement.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The stock is lower and the waste is shown in the reports.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-27">
+<div class="head"><b>UC-27 · Perform Stocktake</b><span class="traces">Traces to: REQ-F-39 · REQ-F-40 · REQ-NF-04</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-27 · Perform Stocktake</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner counts all the stock and makes the system match the real quantities.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>No other stocktake is open.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner starts a new stocktake.</li><li>System saves a snapshot of the expected quantity of every material.</li><li>Owner enters the counted quantity of each material.</li><li>System calculates the variance (counted − expected) of each one.</li><li>Owner finalizes the stocktake.</li><li>System sets each stock to the counted quantity and saves a stocktake movement for every variance.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>5a.</b> Owner cancels the draft: nothing changes in the stock.</li><li><b>5b.</b> Some materials are not counted: system asks the owner to confirm before finalizing.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The stock equals the counted quantities.</li><li>The stocktake is committed and can no longer change.</li></ul></td></tr>
+</table></div></section><section class="block" id="group-D"><h2><span class="num">D</span>Administration and integration</h2><p class="lead">Tables, staff, money, reports, backup and the INBYTE platform. See <a href="02-use-case-diagram.html#diagram-D">diagram D</a>.</p><ul class="toc"><li><a href="#UC-28">UC-28 · Add Table</a></li><li><a href="#UC-29">UC-29 · Add Staff User</a></li><li><a href="#UC-30">UC-30 · Pay Salary</a></li><li><a href="#UC-31">UC-31 · Record Expense</a></li><li><a href="#UC-32">UC-32 · View Reports</a></li><li><a href="#UC-33">UC-33 · Back Up Database</a></li><li><a href="#UC-34">UC-34 · Sync Menu and Reports</a></li></ul>
+<div class="ucd" id="UC-28">
+<div class="head"><b>UC-28 · Add Table</b><span class="traces">Traces to: REQ-F-26 · REQ-F-27</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-28 · Add Table<div class="rel">«include» Print Receipt</div></td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner adds a café table and gets its QR code.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner enters the table number and an optional label.</li><li>System checks that the number is unique.</li><li>System creates the table with a random, permanent QR token.</li><li>System shows the QR code; owner prints it («include» Print Receipt).</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Number already used: system asks for another number.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The table exists as available, with its QR code.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-29">
+<div class="head"><b>UC-29 · Add Staff User</b><span class="traces">Traces to: REQ-F-04 · REQ-F-05 · REQ-NF-05</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-29 · Add Staff User</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner creates a login for a new staff member and sets what the role can open.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner enters the name, the username and a PIN of 4 to 6 digits.</li><li>Owner selects the role: owner or cashier.</li><li>System checks that the username is unique and the PIN has digits only.</li><li>System saves the user with the PIN hashed.</li><li>Owner reviews the screens allowed for the role and saves them.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Username used or PIN not valid: system shows the error.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The user can log in with the role&#x27;s permissions.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-30">
+<div class="head"><b>UC-30 · Pay Salary</b><span class="traces">Traces to: REQ-F-42</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-30 · Pay Salary</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner pays an employee&#x27;s salary for a period.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li><li>The employee has a profile with a salary.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects the employee and the period.</li><li>System shows the attendance days, the salary, the bonuses and the deductions.</li><li>Owner adds a bonus or a deduction if needed.</li><li>System calculates the net amount.</li><li>Owner confirms; system saves the payment.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>5a.</b> Paid from the drawer: system also records a pay-out in the open shift.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The salary payment is saved for the period.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-31">
+<div class="head"><b>UC-31 · Record Expense</b><span class="traces">Traces to: REQ-F-43</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-31 · Record Expense</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner records an operating expense such as rent or electricity.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects the expense category.</li><li>Owner enters the amount, the date and a note.</li><li>System saves the expense.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Paid from the drawer: system also records a pay-out in the open shift.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The expense is saved and appears in the profit report.</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-32">
+<div class="head"><b>UC-32 · View Reports</b><span class="traces">Traces to: REQ-F-44 · REQ-F-41</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-32 · View Reports</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner reads the café&#x27;s sales, profit, shift and menu reports.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner selects a report (sales, products, hours, shifts, profit, menu analysis).</li><li>Owner selects the period.</li><li>System calculates the report from the saved orders, returns, costs and expenses.</li><li>System shows the report with totals and charts.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> No data in the period: system shows an empty report.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>Nothing changes in the data (read only).</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-33">
+<div class="head"><b>UC-33 · Back Up Database</b><span class="traces">Traces to: REQ-F-46</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-33 · Back Up Database</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>Owner</td></tr>
+<tr><td class="f">Description</td><td>The owner saves a copy of the database, or restores an older copy.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The owner is logged in.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>Owner opens the backup screen.</li><li>Owner selects the folder or the flash drive.</li><li>System copies the database into a dated backup file.</li><li>System checks the copy and shows it in the backup list.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>2a.</b> Owner selects a backup to restore: system checks the file, keeps a safety copy of the current data, then restores it.</li><li><b>4a.</b> Copy damaged or disk full: system shows the error and deletes the bad file.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>A valid backup file exists (or the selected backup is restored).</li></ul></td></tr>
+</table></div>
+<div class="ucd" id="UC-34">
+<div class="head"><b>UC-34 · Sync Menu and Reports</b><span class="traces">Traces to: REQ-F-45 · REQ-F-25 · REQ-NF-01 · REQ-NF-07</span></div>
+<table>
+<tr><td class="f">ID &amp; Name</td><td>UC-34 · Sync Menu and Reports</td></tr>
+<tr><td class="f">Actor<small>who starts it</small></td><td>INBYTE Platform (secondary); started by the system&#x27;s timer</td></tr>
+<tr><td class="f">Description</td><td>The system sends the menu, tables, order statuses and report summaries to the INBYTE platform.</td></tr>
+<tr><td class="f">Preconditions<small>true before it starts</small></td><td><ul><li>The café is connected to the INBYTE Platform.</li><li>The internet is available.</li></ul></td></tr>
+<tr><td class="f">Main flow<small>when all goes well</small></td><td><ol><li>System timer starts the sync every few minutes.</li><li>System checks whether the menu or tables changed since the last sync.</li><li>System sends the changed menu and tables to the INBYTE Platform.</li><li>System sends the waiting events (order statuses) from the sync queue, in order.</li><li>System sends the owner&#x27;s report summaries.</li><li>INBYTE Platform confirms; system marks the sent items as synced.</li></ol></td></tr>
+<tr><td class="f">Alternative flows<small>when a step differs</small></td><td><ul class="alt"><li><b>3a.</b> Network fails: items stay in the queue and are sent again later with the same ID (no duplicates).</li><li><b>6a.</b> Session token expired: system renews the token and sends again.</li></ul></td></tr>
+<tr><td class="f">Postconditions<small>true after success</small></td><td><ul><li>The platform has the latest menu, statuses and summaries; nothing is sent twice.</li></ul></td></tr>
+</table></div></section>
+<div class="pager"><a href="02-use-case-diagram.html"><small>← Previous</small>Use case diagrams</a><a class="next" href="04-class-diagram.html"><small>Next →</small>Domain model class diagram</a></div>
+</main>
+<footer>CCS338 · Systems Analysis and Design · Course project: INBYTE Café cashier and café management system</footer>
+</body>
+</html>
